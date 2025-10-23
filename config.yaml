@@ -1,0 +1,28 @@
+# Web Scraper System Configuration
+# 网页爬虫系统配置文件
+
+server:
+  host: "0.0.0.0"  # 监听地址 (0.0.0.0 表示监听所有网络接口)
+  port: 12022        # 服务端口
+  debug: false      # 调试模式
+  workers: 4        # 工作进程数
+
+upload:
+  max_file_size: "50MB"           # 最大文件大小
+  allowed_extensions:              # 允许的文件类型
+    - ".html"
+    - ".htm"
+  upload_folder: "uploads"         # 上传文件临时存储目录
+  output_folder: "output"          # 处理结果输出目录
+
+security:
+  enable_cors: true                # 启用CORS跨域
+  cors_origins:                    # 允许的跨域来源
+    - "*"                          # 生产环境请配置具体域名
+  rate_limit: "100/hour"           # 速率限制
+
+logging:
+  level: "INFO"                    # 日志级别: DEBUG, INFO, WARNING, ERROR
+  file: "logs/web_scraper.log"    # 日志文件路径
+  max_size: "10MB"                 # 日志文件最大大小
+  backup_count: 5                  # 保留日志文件数量
